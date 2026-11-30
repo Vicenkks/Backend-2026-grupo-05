@@ -1,12 +1,13 @@
 # API de reservas de coworking
 
-Backend para administrar espacios, empresas, horarios de disponibilidad y reservas de un coworking. Incluye autenticación y permisos de acceso para el personal interno.
+Backend para administrar espacios, empresas, horarios de disponibilidad y reservas de un coworking. Incluye autenticación, permisos de acceso para el personal interno y una interfaz web.
 
 ## Tecnologías
 
 - Python 3.14, FastAPI y Pydantic.
 - PostgreSQL 16, SQLAlchemy y psycopg2.
 - Alembic para migraciones.
+- HTML, CSS y JavaScript sin dependencias para la interfaz web.
 - Docker Compose, uv, pytest y GitHub Actions.
 
 ## Instalación y ejecución
@@ -74,6 +75,16 @@ docker compose exec api python -m scripts.set_role persona@example.com admin
 
 El cambio de rol invalida las sesiones anteriores. El acceso a la API requiere un token Bearer; Swagger aplica el token tras el login.
 
+## Interfaz web
+
+La API sirve la interfaz desde la carpeta `frontend/` mediante `StaticFiles`, en la raíz del mismo dominio (`/`). La documentación sigue disponible en `/docs`.
+
+- Registro, inicio y cierre de sesión, y cambio de contraseña.
+- Consulta de reservas, espacios, empresas y disponibilidades, con filtros y paginación.
+- Los administradores pueden crear, editar y eliminar registros, y cancelar reservas.
+
+El access token se guarda solo en memoria y la sesión se renueva con la cookie `refresh_token`. En local, abre `http://localhost:8000/`: el origen debe coincidir con `ALLOWED_ORIGINS`.
+
 ## Endpoints
 
 19 operaciones de negocio y 7 de autenticación, documentadas en Swagger.
@@ -112,6 +123,7 @@ GET /espacios?tipo=oficina&estado=activo&ordenar_por=capacidad&direccion=desc&pa
 | `application/` | Servicios y casos de uso. |
 | `infrastructure/` | Modelos ORM, repositorios, mappers y seeders. |
 | `presentation/` | Routers, DTOs y dependencias. |
+| `frontend/` | Interfaz web (HTML, CSS y JavaScript). |
 | `migrations/` | Migraciones de Alembic. |
 | `tests_manual/` | Comprobaciones y reportes históricos. |
 | `docs/` | Documentación del proyecto. |

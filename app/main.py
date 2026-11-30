@@ -1,9 +1,11 @@
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from presentation.routers.auth_router import router as auth_router
 from presentation.security.auth import allowed_origins
 from infrastructure.security.tokens import secret
@@ -94,3 +96,7 @@ app.include_router(reserva_router)
 register_error_handlers(app)
 configure_openapi(app)
 configure_docs(app)
+
+# El frontend se monta al final: una ruta en "/" atrapa todo lo que se registre después.
+FRONTEND_DIR = Path(__file__).resolve().parents[1] / "frontend"
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coworking · Reservas</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">▦</span>
+      <span>Coworking</span>
+    </div>
+    <div id="session" class="session" hidden>
+      <span id="session-email"></span>
+      <span id="session-role" class="badge"></span>
+      <button id="logout" class="btn btn-ghost" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Acceso -->
+    <section id="auth-view" class="auth" hidden>
+      <div class="card auth-card">
+        <h1>Sistema de reservas</h1>
+        <p class="muted">Ingresa con tu cuenta para consultar y gestionar los espacios.</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-auth-tab="login" type="button" role="tab">Ingresar</button>
+          <button class="tab" data-auth-tab="registro" type="button" role="tab">Crear cuenta</button>
+        </div>
+
+        <form id="login-form" class="form">
+          <label>Correo
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label>Contraseña
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="btn btn-primary" type="submit">Ingresar</button>
+          <button id="forgot" class="link" type="button">¿Olvidaste tu contraseña?</button>
+        </form>
+
+        <form id="register-form" class="form" hidden>
+          <label>Correo
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label>Contraseña
+            <input name="password" type="password" autocomplete="new-password"
+                   minlength="12" maxlength="128" required>
+            <small class="muted">Entre 12 y 128 caracteres.</small>
+          </label>
+          <button class="btn btn-primary" type="submit">Crear cuenta</button>
+        </form>
+
+        <form id="recovery-form" class="form" hidden>
+          <p class="muted">Ingresa tu correo para generar un enlace de cambio de contraseña.</p>
+          <label>Correo
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <button class="btn btn-primary" type="submit">Continuar</button>
+          <button class="link" data-back-login type="button">Volver</button>
+        </form>
+
+        <form id="reset-form" class="form" hidden>
+          <p class="muted">Escribe tu nueva contraseña. El enlace vence en 15 minutos.</p>
+          <label>Nueva contraseña
+            <input name="password" type="password" autocomplete="new-password"
+                   minlength="12" maxlength="128" required>
+          </label>
+          <button class="btn btn-primary" type="submit">Cambiar contraseña</button>
+          <button class="link" data-back-login type="button">Volver</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Aplicación -->
+    <section id="app-view" hidden>
+      <nav class="tabs tabs-main" role="tablist">
+        <button class="tab active" data-resource="reservas" type="button" role="tab">Reservas</button>
+        <button class="tab" data-resource="espacios" type="button" role="tab">Espacios</button>
+        <button class="tab" data-resource="empresas" type="button" role="tab">Empresas</button>
+        <button class="tab" data-resource="disponibilidades" type="button" role="tab">Disponibilidades</button>
+      </nav>
+
+      <div class="card">
+        <div class="toolbar">
+          <h2 id="resource-title"></h2>
+          <div class="toolbar-actions">
+            <div id="filters" class="filters"></div>
+            <button id="create" class="btn btn-primary" type="button" hidden>Nuevo</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="table-head"></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+          <p id="empty" class="empty" hidden>No hay registros.</p>
+        </div>
+
+        <div class="pager">
+          <button id="prev" class="btn btn-ghost" type="button">← Anterior</button>
+          <span id="page-info" class="muted"></span>
+          <button id="next" class="btn btn-ghost" type="button">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <form id="dialog-form" class="form" method="dialog">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-fields"></div>
+      <p id="dialog-error" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" formnovalidate type="submit">Cancelar</button>
+        <button class="btn btn-primary" value="ok" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
