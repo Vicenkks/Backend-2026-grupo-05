@@ -42,7 +42,7 @@ def hash_password(password):
 def verify_password(encoded, password):
     try:
         return PASSWORD_HASHER.verify(encoded, password)
-    except (VerificationError, InvalidHashError):
+    except VerificationError, InvalidHashError:
         return False
 
 
@@ -84,5 +84,5 @@ def decode_token(token, purpose):
         if purpose == "recovery":
             UUID(claims["jti"])
         return claims
-    except (jwt.InvalidTokenError, ValueError, KeyError, TypeError, AttributeError):
+    except jwt.InvalidTokenError, ValueError, KeyError, TypeError, AttributeError:
         raise Unauthorized("Token inválido o vencido.") from None
